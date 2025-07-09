@@ -3,13 +3,10 @@ import 'package:get/get.dart';
 import 'binding/initial_binding.dart';
 import 'core/constant/app_routs.dart';
 import 'core/services/services.dart';
-import 'routs.dart.dart';
+import 'routs.dart';
 
-
-
-void main()  {
-  
- //  await asyncingData();
+void main() {
+  //  await asyncingData();
   runApp(const MyApp());
 }
 
@@ -24,10 +21,8 @@ class MyApp extends StatelessWidget {
       title: 'Flutter',
       initialBinding: InitialBinding(),
       getPages: routes,
-      
-      initialRoute: AppRouts.visibilityScreen,
+
+      initialRoute: AppRouts.loginScreen,
     );
   }
 }
-
-
