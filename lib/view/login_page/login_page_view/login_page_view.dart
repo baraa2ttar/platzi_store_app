@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../Login_controller/Auth_controller.dart';
-
+import '../../../core/constant/app_routs.dart';
 
 class LoginPage extends StatelessWidget {
   final AuthController controller = Get.put(AuthController());
-  final bool _obscurePassword = true;
+  // Removed: final bool _obscurePassword = true;
 
   @override
   Widget build(BuildContext context) {
@@ -62,48 +62,64 @@ class LoginPage extends StatelessWidget {
                           keyboardType: TextInputType.emailAddress,
                         ),
                         SizedBox(height: 16),
-                        ObscureTextField(
-                          controller: controller,
-                          obscureText: _obscurePassword,
-                          onChanged: (value) => controller.password.value = value,
+                        // Password field with visibility toggle
+                        Obx(
+                          () => ObscureTextField(
+                            controller: controller,
+                            obscureText: controller.obscurePassword.value,
+                            onChanged: (value) =>
+                                controller.password.value = value,
+                          ),
                         ),
                         SizedBox(height: 24),
                         Obx(
-                              () => controller.isLoading.value
+                          () => controller.isLoading.value
                               ? CircularProgressIndicator()
                               : SizedBox(
-                            width: double.infinity,
-                            child: ElevatedButton(
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: Color(0xFF2980B9),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(12),
+                                  width: double.infinity,
+                                  child: ElevatedButton(
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor: Color(0xFF2980B9),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(12),
+                                      ),
+                                      padding: EdgeInsets.symmetric(
+                                        vertical: 14,
+                                      ),
+                                    ),
+                                    onPressed: () async {
+                                      if (controller.email.value.isNotEmpty &&
+                                          controller
+                                              .password
+                                              .value
+                                              .isNotEmpty) {
+                                        await controller.login();
+                                        if (controller
+                                            .isLoginSuccessful
+                                            .value) {
+                                          Get.offAllNamed(
+                                            AppRouts.homeScreen,
+                                          ); // Use route constant
+                                        } else {
+                                          Get.snackbar("Error", "Login failed");
+                                        }
+                                      } else {
+                                        Get.snackbar(
+                                          "Error",
+                                          "Please fill in all fields",
+                                        );
+                                      }
+                                    },
+                                    child: Text(
+                                      'Login',
+                                      style: TextStyle(fontSize: 16),
+                                    ),
+                                  ),
                                 ),
-                                padding: EdgeInsets.symmetric(vertical: 14),
-                              ),
-                              onPressed: () async {
-                                if (controller.email.value.isNotEmpty &&
-                                    controller.password.value.isNotEmpty) {
-                                  await controller.login();
-                                  if (controller.isLoginSuccessful.value) {
-                                    Get.offAllNamed('/HomePage'); // Adjust route as needed
-                                  } else {
-                                    Get.snackbar("Error", "Login failed");
-                                  }
-                                } else {
-                                  Get.snackbar("Error", "Please fill in all fields");
-                                }
-                              },
-                              child: Text(
-                                'Login',
-                                style: TextStyle(fontSize: 16),
-                              ),
-                            ),
-                          ),
                         ),
                         SizedBox(height: 16),
                         TextButton(
-                          onPressed: () => Get.toNamed('/SignUpScreen'),
+                          onPressed: () => Get.toNamed(AppRouts.signUpScreen),
                           child: Text(
                             "Don't have an account? Sign up",
                             style: TextStyle(color: Color(0xFF2980B9)),
@@ -140,14 +156,12 @@ class ObscureTextField extends StatelessWidget {
       decoration: InputDecoration(
         labelText: 'Password',
         prefixIcon: Icon(Icons.lock_outline),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
         suffixIcon: IconButton(
           icon: Icon(obscureText ? Icons.visibility : Icons.visibility_off),
           onPressed: () {
-            // Toggle password visibility logic here
-            controller.obscurePassword.value = !obscureText;
+            controller.obscurePassword.value =
+                !controller.obscurePassword.value;
           },
         ),
       ),

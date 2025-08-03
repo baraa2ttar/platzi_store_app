@@ -6,6 +6,7 @@ class User {
   final String email;
   final String password; // Optional, depending on your use case
   final String role; // e.g., "admin" or "user"
+  final String avatar; // User profile image URL
 
   User({
     required this.id,
@@ -13,6 +14,7 @@ class User {
     required this.email,
     required this.password,
     required this.role,
+    required this.avatar,
   });
 
   // Factory constructor for creating a User from JSON
@@ -23,6 +25,7 @@ class User {
       email: json['email'],
       password: json['password'],
       role: json['role'],
+      avatar: json['avatar'] ?? '',
     );
   }
 
@@ -34,6 +37,7 @@ class User {
       'email': email,
       'password': password,
       'role': role,
+      'avatar': avatar,
     };
   }
 }

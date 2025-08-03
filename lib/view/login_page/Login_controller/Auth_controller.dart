@@ -41,6 +41,9 @@ class AuthController extends GetxController {
         await prefs.setString('access_token', accessToken.value);
         await prefs.setString('refresh_token', refreshToken.value);
 
+        print('AuthController: Access token stored: ${accessToken.value}');
+        print('AuthController: Refresh token stored: ${refreshToken.value}');
+
         Get.snackbar("Success", "Logged in successfully!");
 
         // Navigate to home screen
@@ -64,5 +67,33 @@ class AuthController extends GetxController {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     accessToken.value = prefs.getString('access_token') ?? '';
     refreshToken.value = prefs.getString('refresh_token') ?? '';
+
+    print(
+      'AuthController: Loaded access token: ${accessToken.value.isNotEmpty ? 'Yes' : 'No'}',
+    );
+    print(
+      'AuthController: Loaded refresh token: ${refreshToken.value.isNotEmpty ? 'Yes' : 'No'}',
+    );
+  }
+
+  // Logout method
+  Future<void> logout() async {
+    try {
+      // Clear stored tokens
+      SharedPreferences prefs = await SharedPreferences.getInstance();
+      await prefs.remove('access_token');
+      await prefs.remove('refresh_token');
+
+      // Reset controller state
+      accessToken.value = '';
+      refreshToken.value = '';
+      email.value = '';
+      password.value = '';
+      isLoginSuccessful.value = false;
+
+      print('Logout successful - tokens cleared');
+    } catch (error) {
+      print('Error during logout: $error');
+    }
   }
 }

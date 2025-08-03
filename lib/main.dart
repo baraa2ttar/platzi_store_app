@@ -5,8 +5,9 @@ import 'core/constant/app_routs.dart';
 import 'core/services/services.dart';
 import 'routs.dart';
 
-void main() {
-  //  await asyncingData();
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await asyncingData();
   runApp(const MyApp());
 }
 
@@ -18,11 +19,10 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetMaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Flutter',
+      title: 'Platzi Store',
       initialBinding: InitialBinding(),
       getPages: routes,
-
-      initialRoute: AppRouts.loginScreen,
+      initialRoute: AppRouts.splashScreen,
     );
   }
 }
